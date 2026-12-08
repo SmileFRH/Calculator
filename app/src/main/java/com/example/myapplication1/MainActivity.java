@@ -1,5 +1,7 @@
 package com.example.myapplication1;
 
+import androidx.appcompat.app.AlertDialog;
+import java.util.ArrayList;
 import org.mariuszgromada.math.mxparser.*;
 import android.os.Bundle;
 import android.view.View;
@@ -13,6 +15,12 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 public class MainActivity extends AppCompatActivity {
+
+    @Override
+    protected void onSaveInstanceState(Bundle outState) {
+        super.onSaveInstanceState(outState);
+        outState.putString("expression", answer.getText().toString());
+    }
 
     private void addDigit(String dih) {
         boolean addDot=false;
@@ -72,6 +80,7 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private TextView answer;
+    private ArrayList<String> history= new ArrayList<>();
     boolean startNewDigit=true;
 //    private Button button5;
 //    private Button button7;
@@ -85,6 +94,9 @@ public class MainActivity extends AppCompatActivity {
 //        Button buttonC;
 
         answer=findViewById(R.id.display);
+        if (savedInstanceState != null) {
+            answer.setText(savedInstanceState.getString("expression"));
+        }
         Button buttonC=findViewById(R.id.buttonC);
         Button button_eq=findViewById(R.id.button_eq);
         Button button_open=findViewById(R.id.button_open);
@@ -98,6 +110,7 @@ public class MainActivity extends AppCompatActivity {
 //        Button button_tg=findViewById(R.id.button_tg);
 //        Button button_ctg=findViewById(R.id.button_ctg);
         Button button_delete=findViewById(R.id.button_delete);
+        Button button_history=findViewById(R.id.button_history);
 
         int[] buttonID={
                 R.id.button0,
@@ -226,9 +239,36 @@ public class MainActivity extends AppCompatActivity {
 
         button_eq.setOnClickListener(v -> {
             mXparser.setDegreesMode();
+            String firstPart = answer.getText().toString();
             Expression expression = new Expression(answer.getText().toString());
             double result = expression.calculate();
-            answer.setText(String.valueOf(result));
+            boolean operatorLast=false;
+            char checkOperatorLast=answer.getText().toString().charAt(answer.getText().toString().length()-1);
+            switch(checkOperatorLast) {
+                case '+': case '-': case '*': case '/': case '^': operatorLast=true; break;
+                default: operatorLast=false; break;
+            }
+            if (Double.isNaN(result) || Double.isInfinite(result) || !expression.checkSyntax() || operatorLast) {
+                answer.setText("Памылка");
+            }
+            else {
+                answer.setText(String.valueOf(result));
+                history.add(firstPart + "=" + result);
+            }
+        });
+
+        button_history.setOnClickListener(v -> {
+            String[] historyArray = history.toArray(new String[0]);
+            AlertDialog.Builder builder = new AlertDialog.Builder(this);
+            builder.setTitle("Гісторыя аперацый");
+
+            if (history.size() == 0) {
+                builder.setTitle("Гісторыі няма");
+            }
+            else {
+                builder.setItems(historyArray, null);
+            }
+            builder.show();
         });
 //        button_eq.setOnClickListener(v -> {
 //            answer.setText("OTWeT");

@@ -26,19 +26,27 @@
         <Button
             style="@style/CalcButton"
             android:text="sin("
-            android:id="@+id/button_sin"/>
+            android:id="@+id/button_sin"
+            android:textSize="14sp"/>
         <Button
             style="@style/CalcButton"
             android:text="cos("
-            android:id="@+id/button_cos"/>
+            android:id="@+id/button_cos"
+            android:textSize="14sp"/>
         <Button
             style="@style/CalcButton"
             android:text="tg("
-            android:id="@+id/button_tg"/>
+            android:id="@+id/button_tg"
+            android:textSize="14sp"/>
         <Button
             style="@style/CalcButton"
             android:text="ctg("
-            android:id="@+id/button_ctg"/>
+            android:id="@+id/button_ctg"
+            android:textSize="14sp"/>
+        <Button
+            style="@style/CalcButton"
+            android:text="H"
+            android:id="@+id/button_history"/>
     </LinearLayout>
 
     <LinearLayout

@@ -79,8 +79,8 @@
             android:id="@+id/button_delete"/>
         <Button
             style="@style/CalcButton"
-            android:text="/"
-            android:id="@+id/button_slash"/>
+            android:text="H"
+            android:id="@+id/button_history"/>
     </LinearLayout>
 <!--4-->
     <LinearLayout
@@ -156,6 +156,10 @@
             style="@style/CalcButton"
             android:text="-"
             android:id="@+id/button_minus"/>
+        <Button
+            style="@style/CalcButton"
+            android:text="/"
+            android:id="@+id/button_slash"/>
 
     </LinearLayout>
 
