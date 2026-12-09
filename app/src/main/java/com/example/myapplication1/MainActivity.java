@@ -82,16 +82,12 @@ public class MainActivity extends AppCompatActivity {
     private TextView answer;
     private ArrayList<String> history= new ArrayList<>();
     boolean startNewDigit=true;
-//    private Button button5;
-//    private Button button7;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_main);
-
-//        Button buttonC;
 
         answer=findViewById(R.id.display);
         if (savedInstanceState != null) {
@@ -101,14 +97,7 @@ public class MainActivity extends AppCompatActivity {
         Button button_eq=findViewById(R.id.button_eq);
         Button button_open=findViewById(R.id.button_open);
         Button button_close=findViewById(R.id.button_close);
-//        Button button_sqrt=findViewById(R.id.button_sqrt);
-//        Button button_fact=findViewById(R.id.button_fact);
-//        Button button_log=findViewById(R.id.button_log);
         Button button_zap=findViewById(R.id.button_zap);
-//        Button button_sin=findViewById(R.id.button_sin);
-//        Button button_cos=findViewById(R.id.button_cos);
-//        Button button_tg=findViewById(R.id.button_tg);
-//        Button button_ctg=findViewById(R.id.button_ctg);
         Button button_delete=findViewById(R.id.button_delete);
         Button button_history=findViewById(R.id.button_history);
 
@@ -131,8 +120,7 @@ public class MainActivity extends AppCompatActivity {
                 R.id.button_slash,
                 R.id.button_minus,
                 R.id.button_multiply,
-                R.id.button_power,
-//                R.id.button_sqrt
+                R.id.button_power
         };
 
         int[] hardOperatorID={
@@ -205,29 +193,6 @@ public class MainActivity extends AppCompatActivity {
             startNewDigit = false;
         });
 
-//        button_fact.setOnClickListener(v -> {
-//            answer.append("!");
-//            startNewDigit=false;
-//        });
-
-//        button_sqrt.setOnClickListener(v -> {
-//            if (answer.getText().toString().equals("0")) {
-//                answer.setText("sqrt(");
-//            } else {
-//                answer.append("sqrt(");
-//            }
-//            startNewDigit = false;
-//        });
-
-//        button_log.setOnClickListener(v -> {
-//            if (answer.getText().toString().equals("0")) {
-//                answer.setText("log(");
-//            } else {
-//                answer.append("log(");
-//            }
-//            startNewDigit = false;
-//        });
-
         button_zap.setOnClickListener(v -> {
             if (answer.getText().toString().equals("0")) {
                 answer.setText(",");
@@ -262,7 +227,7 @@ public class MainActivity extends AppCompatActivity {
             AlertDialog.Builder builder = new AlertDialog.Builder(this);
             builder.setTitle("Гісторыя аперацый");
 
-            if (history.size() == 0) {
+            if (history.isEmpty()) {
                 builder.setTitle("Гісторыі няма");
             }
             else {
@@ -270,16 +235,7 @@ public class MainActivity extends AppCompatActivity {
             }
             builder.show();
         });
-//        button_eq.setOnClickListener(v -> {
-//            answer.setText("OTWeT");
-//            startNewDigit=false;
-//        });
-//        button5.setOnClickListener(v-> {
-//            addDigit("5");
-//        });
-//        button7.setOnClickListener(v-> {
-//            addDigit("7");
-//        });
+
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
